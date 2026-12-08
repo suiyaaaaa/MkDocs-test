@@ -1,0 +1,1431 @@
+
+
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        <link rel="prev" href="../first/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>RSA学习笔记 - My Docs</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        跳转至
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="./.." title="My Docs" class="md-header__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">导航栏</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            My Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              RSA学习笔记
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">查找</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="查找">
+  <button type="button" class="md-search__button">
+    查找
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="My Docs" class="md-nav__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    My Docs
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  首页
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  文章
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RSA学习笔记
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RSA学习笔记
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        公钥和私钥
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        加密和解密
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        证明
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        公钥和私钥
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        加密和解密
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        证明
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<blockquote>
+<p>重新复习一下基础的 RSA，便于后续的学习</p>
+</blockquote>
+<p>很强的大佬！总结的非常全！！！
+<a href="https://lazzzaro.github.io/2020/05/06/crypto-RSA/">RSA - Lazzaro</a></p>
+<h1 id="_1">基本原理</h1>
+<h2 id="_2">公钥和私钥</h2>
+<ol>
+<li>随机生成两个大质数 <code>p</code> 和 <code>q</code>，计算 <span class="arithmatex">\(N=p\times q\)</span></li>
+<li>根据<strong>欧拉函数</strong>得到 <span class="arithmatex">\(\varphi(N)=(p-1)\times(q-1)\)</span></li>
+<li>选择一个小于 N 的整数 e，且 <code>gcd(e,N)==1</code>，求得 e 关于模 <span class="arithmatex">\(\varphi(n)\)</span> 的<strong>模逆元 d</strong>，有：<span class="arithmatex">\(ed \equiv 1 \pmod{\varphi(N)}\)</span></li>
+</ol>
+<p>其中 <code>(N,e)</code> 是<strong>公钥</strong>，而 <code>(N,d)</code> 是<strong>私钥</strong></p>
+<h2 id="_3">加密和解密</h2>
+<p>假定密文为<strong>整数 m</strong>，<strong>加密过程</strong>为：</p>
+<div class="arithmatex">\[
+c\equiv m^e\pmod N \tag{1}
+\]</div>
+<p>获得<strong>模逆元 d</strong> 的过程为：</p>
+<div class="arithmatex">\[
+d\equiv e^{-1}\pmod{\varphi(N)}
+\]</div>
+<p><strong>解密过程</strong>为：</p>
+<div class="arithmatex">\[
+m\equiv c^d\pmod N
+\]</div>
+<h2 id="_4">证明</h2>
+<p>已知密文 <span class="arithmatex">\(c=m^e\pmod N\)</span>，带入解密过程为：</p>
+<div class="arithmatex">\[
+m\equiv m^{ed}\pmod N \tag{*}
+\]</div>
+<p>而 ed 本身满足：</p>
+<div class="arithmatex">\[
+ed \equiv 1 \pmod{\varphi(N)}
+\]</div>
+<p>即：</p>
+<div class="arithmatex">\[
+ed-k\varphi(N)=1\\
+ed=k\varphi(N)+1
+\]</div>
+<p>带入 <code>(*)</code> 式，整理得到：</p>
+<div class="arithmatex">\[
+m^{k\varphi(N)+1}\equiv m\pmod N \tag{1}
+\]</div>
+<p>即证明上式成立。</p>
+<p><strong>第一种情况</strong>，<code>gcd(m,N)!=1</code>，根据<strong>费马小定理</strong>：</p>
+<div class="arithmatex">\[
+m^{p-1}\equiv 1 \pmod p
+\]</div>
+<p>同时 <span class="arithmatex">\((p-1)|\varphi(N)\)</span>，则：</p>
+<div class="arithmatex">\[
+m^{\varphi(N)}\equiv 1 \pmod p
+\]</div>
+<p>带入 <code>(1)</code> 得到：</p>
+<div class="arithmatex">\[
+m^{k\varphi(N)+1}=m\cdot\left(m^{\varphi(N)}\right)^k\equiv m\cdot 1^k\equiv m\pmod p
+\]</div>
+<p><strong>第二种情况</strong>，<code>gcd(m,N)==1</code>，此时：</p>
+<div class="arithmatex">\[
+m\equiv 0\pmod p
+\]</div>
+<p>代入得：</p>
+<div class="arithmatex">\[
+m^{k\varphi(N)+1}\equiv m\pmod p
+\]</div>
+<p>上述两种情况对 q 同理，得到：</p>
+<div class="arithmatex">\[
+\begin{align}
+m^{k\varphi(N)+1} \equiv m \pmod p \tag{1}\\
+m^{k\varphi(N)+1} \equiv m \pmod q \tag{2}
+\end{align}
+\]</div>
+<p>根据<strong>中国剩余定理</strong>，得到：</p>
+<div class="arithmatex">\[
+m^{k\varphi(N)+1} \equiv m \pmod N
+\]</div>
+<p>证毕</p>
+<h1 id="_5">选择密文攻击</h1>
+<blockquote>
+<p>这里使用智邮二面的题目来入门<strong>选择密文攻击</strong>。如下：</p>
+</blockquote>
+<p>已知某 RSA 的公钥为 (n,e)，私钥为 (n,d)，满足：</p>
+<div class="arithmatex">\[
+ed\equiv 1\pmod{\varphi(n)}
+\]</div>
+<p>对于整数 m，教科书 RSA 加密满足：</p>
+<div class="arithmatex">\[
+c=m^e\pmod n\\
+m=c^d\pmod n
+\]</div>
+<p>假设攻击者不知道私钥 d，但能够获得密文 c，且可以修改信道中的密文。</p>
+<p>攻击者任选一个满足 gcd(r,n)=1 的整数 r，构造新的密文：</p>
+<div class="arithmatex">\[
+c'=c\cdot r^e \pmod n \tag{*}
+\]</div>
+<p>依据给出的方向分析，如下：</p>
+<p>已知：</p>
+<div class="arithmatex">\[
+c=m^e\pmod n
+\]</div>
+<p>带入 (*) 式得：</p>
+<div class="arithmatex">\[
+c'=(mr)^e\pmod n
+\]</div>
+<p>对 <code>c'</code> 解密得到：</p>
+<div class="arithmatex">\[
+m'=(mr)^{ed}\pmod n \tag{1}
+\]</div>
+<p>同时我们知道：</p>
+<div class="arithmatex">\[
+ed\equiv 1\pmod{\varphi(n)}
+\]</div>
+<p>变换一下得到：</p>
+<div class="arithmatex">\[
+ed=k\varphi(n)+1
+\]</div>
+<p>带入 <code>(1)</code> 式得到：</p>
+<div class="arithmatex">\[
+m'=(mr)^{k\varphi(n)+1}\pmod n \tag{2}
+\]</div>
+<p>这里引入<strong>欧拉定理</strong>，如下：</p>
+<div class="arithmatex">\[
+a^{\varphi(n)}\equiv1\pmod n
+\]</div>
+<p>也就是说：</p>
+<div class="arithmatex">\[
+(mr)^{k\varphi(n)}\equiv1\pmod n
+\]</div>
+<p>带入 <code>(2)</code> 式可得：</p>
+<div class="arithmatex">\[
+m'=mr\pmod n
+\]</div>
+<p>然后利用模逆元的知识变换得到：</p>
+<div class="arithmatex">\[
+m=m'r^{-1}\pmod n
+\]</div>
+<p>注意到，想要得到明文 <code>m</code>，只需要我们构造出的已知的明文 <code>m'</code> 和已知的密文 <code>r</code> 的模逆即可。也就是说，<strong>攻击者还原了被加密的密文 m</strong></p>
+<p>上述也证明了教科书 RSA 是<strong>不安全的</strong>，在实际的应用中，也必须进行<strong>填充</strong>处理，例如：</p>
+<ul>
+<li><strong>OAEP</strong>（Optimal Asymmetric Encryption Padding）</li>
+<li><strong>PKCS#1 v1.5</strong>，但现在也被认为是不安全的（即能被 Bleichenbacher 攻击攻破）</li>
+</ul>
+<h1 id="_6">连分数分解</h1>
+<h2 id="zyctf-d">ZYCTF | 你的 D 太小了</h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">[</span><span class="o">*</span><span class="p">]</span> <span class="n">这</span> <span class="n">e</span> <span class="n">大得不正常啊</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">n</span> <span class="o">=</span> <span class="mi">139876713730007196026434176789500026576769749314913182760974356374683220985374822850398600216017199869685233453480607939105830798796346114022205643231654159085969285618687237650498245251284854173330768627180873989368324661559153541135617616754519930169724543081785791928320574853041723666443407480579037900039</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">e</span> <span class="o">=</span> <span class="mi">85531201833010833094545284002398883577663493461294159146203436803672356560088906692043774479358049815940712451815508706286742864613837436925172378917589001265927175777093045307591820711854116482099559403391857766537271366826048820158919684351900359954786919741472763154282131365977264059687809076324408458571</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">c</span> <span class="o">=</span> <span class="mi">72197672243763203078540009051138001555774641890485760178874903809940072992604303791410214528393140608937729470910715082339868800418836030363380319432540156562243350806924071407229490115699123306006120301695930500029220992471561959943618428142624738754571086279511149381036018380158933590136714540676621774562</span>
+</span></code></pre></div>
+<p>连分数攻击，即 <strong>Wiener 攻击</strong>，对于<strong>解密指数 d 很小</strong>时有效果。</p>
+<p>下面是 <code>Wiener 攻击</code> 的条件：</p>
+<ul>
+<li>e 过大或是过小</li>
+<li><span class="arithmatex">\(d&lt;\frac{1}{3}N^{\frac{1}{4}}\)</span> 时，给定公钥 (N,e)</li>
+</ul>
+<p>原理：</p>
+<p>RSA 的私钥 d 和公钥 e、模数 N 之间存在基本关系：</p>
+<div class="arithmatex">\[
+ed\equiv 1\pmod{\varphi(n)}
+\]</div>
+<p>变换得到：</p>
+<div class="arithmatex">\[
+ed=k\varphi(n)+1
+\]</div>
+<p>同时除以 <span class="arithmatex">\(d\cdot \varphi(n)\)</span> 得到：</p>
+<div class="arithmatex">\[
+\frac{e}{\varphi(n)}=\frac{k}{d}+\frac{1}{d\varphi(n)}
+\]</div>
+<p>移项得到：</p>
+<div class="arithmatex">\[
+\left|\frac{e}{\varphi(n)}-\frac{k}{d}\right|=\frac{1}{d\varphi(n)}
+\]</div>
+<p>这里将 <span class="arithmatex">\(\varphi(n)\)</span> 近似为 <code>n</code>，得到：</p>
+<div class="arithmatex">\[
+\left|\frac{e}{n}-\frac{k}{d}\right|=\frac{1}{dn}
+\]</div>
+<p>根据 <strong>Legendre 定理</strong>，如果一个有理数 <span class="arithmatex">\(\frac{k}{d}\)</span> 满足 <span class="arithmatex">\(\left|\frac{e}{n}-\frac{k}{d}\right|&lt;\frac{1}{2d^2}\)</span>，那么它一定是 <span class="arithmatex">\(\frac{e}{n}\)</span> 的连分数展开的一个<strong>渐进分数（convergent）</strong>。</p>
+<p>Wiener 证明，当私钥 <span class="arithmatex">\(d&lt;\frac{1}{3}N^{\frac{1}{4}}\)</span> 时，上述不等式成立。因此，攻击者只需要计算 <span class="arithmatex">\(\frac{e}{n}\)</span> 的连分数展开，然后逐一检查每个<strong>渐进分数</strong>是否就是私钥即可。</p>
+<p>话说，什么是连分数……？这里（简单连分数）&gt;&gt; [[#^879e74]]</p>
+<p>回到 Wiener 攻击，我们已经得到<strong>渐进分数的递推公式</strong>了</p>
+<p>还有一步，怎么得到 <span class="arithmatex">\(\frac{e}{n}\)</span> 的<strong>系数列表</strong>？使用<strong>辗转相除法</strong>即可。对于一个分数，每一步的商就是对应的<strong>连分数系数</strong>。</p>
+<p>举个例子：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>48 ÷ 18 = 2 余 12     → 商 2，余 12
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>18 ÷ 12 = 1 余 6      → 商 1，余 6
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>12 ÷ 6  = 2 余 0      → 商 2，余 0
+</span></code></pre></div>
+<p>当余数为 0 时停止，收集所有商即可。下面使用 python 实现：</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">p</span><span class="o">=</span><span class="n">e</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">q</span><span class="o">=</span><span class="n">n</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">a</span><span class="o">=</span><span class="p">[]</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">while</span> <span class="n">q</span><span class="p">:</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">a</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p</span><span class="o">//</span><span class="n">q</span><span class="p">)</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">p</span><span class="p">,</span><span class="n">q</span><span class="o">=</span><span class="n">q</span><span class="p">,</span><span class="n">p</span><span class="o">%</span><span class="n">q</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="c1">#这里p和q同步更新,就不需要额外设置变量了.同时q在最后也是上一步的余数,作为while的判断参数也是等效的</span>
+</span></code></pre></div>
+<p>最后是<strong>判断部分</strong>，如下：</p>
+<p>由基本关系可以得到：</p>
+<div class="arithmatex">\[
+\frac{ed-1}{k}=\varphi(n)
+\]</div>
+<p>这里的 <span class="arithmatex">\(\varphi(n)\)</span> 必须是<strong>整数</strong>，那么第一个判断就是：</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">if</span> <span class="p">(</span><span class="n">e</span><span class="o">*</span><span class="n">d</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">%</span><span class="n">k</span><span class="o">==</span><span class="mi">0</span><span class="p">:</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">phi</span><span class="o">=</span><span class="p">(</span><span class="n">e</span><span class="o">*</span><span class="n">d</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">//</span><span class="n">k</span>
+</span></code></pre></div>
+<p>这里已经可以算出一个可能的 <span class="arithmatex">\(\varphi(n)\)</span> 了。根据：</p>
+<div class="arithmatex">\[
+\varphi(n)=(p-1)(q-1)=pq-(p+q)+1=n-(p+q)+1
+\]</div>
+<p>有：</p>
+<div class="arithmatex">\[
+p+q=n+1-\varphi(n) \tag{*}
+\]</div>
+<p>构造一个<strong>二次方程</strong>：</p>
+<div class="arithmatex">\[
+x^2-(p+q)x+pq=0\\
+x^2-(p+q)x+n=0
+\]</div>
+<p>p 和 q 就是这个方程的两个根，结合 (*) 式得到：</p>
+<div class="arithmatex">\[
+x^2-\left(n+1-\varphi(n)\right)x+n=0
+\]</div>
+<p>同理，p 和 q 就是上述方程的两个根。通过判别式就可以得到：</p>
+<div class="arithmatex">\[
+\Delta=\left(n+1-\varphi(n)\right)^2-4n
+\]</div>
+<p>python 实现：</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">disc</span><span class="o">=</span><span class="p">(</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="o">-</span><span class="n">phi</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="o">-</span><span class="mi">4</span><span class="o">*</span><span class="n">n</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">if</span><span class="p">(</span><span class="n">disc</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">):</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="c1">#最后一步</span>
+</span></code></pre></div>
+<p>判别式大于零，就进入最后一步：判断 p 和 q 是否满足 <span class="arithmatex">\(pq==n\)</span> 即可！
+python 实现：</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">s</span><span class="o">=</span><span class="n">isqrt</span><span class="p">(</span><span class="n">disc</span><span class="p">)</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">p_0</span><span class="o">=</span><span class="p">((</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="o">-</span><span class="n">phi</span><span class="p">)</span><span class="o">+</span><span class="n">s</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">q_0</span><span class="o">=</span><span class="p">((</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="o">-</span><span class="n">phi</span><span class="p">)</span><span class="o">-</span><span class="n">s</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">if</span><span class="p">(</span><span class="n">p_0</span><span class="o">*</span><span class="n">q_0</span><span class="o">==</span><span class="n">n</span><span class="p">):</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="c1">#成功!</span>
+</span></code></pre></div>
+<p>整合一下就是：</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">if</span> <span class="p">(</span><span class="n">e</span><span class="o">*</span><span class="n">d</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">%</span><span class="n">k</span><span class="o">==</span><span class="mi">0</span><span class="p">:</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="n">phi</span><span class="o">=</span><span class="p">(</span><span class="n">e</span><span class="o">*</span><span class="n">d</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">//</span><span class="n">k</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">disc</span><span class="o">=</span><span class="p">(</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="o">-</span><span class="n">phi</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="o">-</span><span class="mi">4</span><span class="o">*</span><span class="n">n</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="k">if</span><span class="p">(</span><span class="n">disc</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">):</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        <span class="n">s</span><span class="o">=</span><span class="n">isqrt</span><span class="p">(</span><span class="n">disc</span><span class="p">)</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>        <span class="n">p_0</span><span class="o">=</span><span class="p">((</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="o">-</span><span class="n">phi</span><span class="p">)</span><span class="o">+</span><span class="n">s</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>        <span class="n">q_0</span><span class="o">=</span><span class="p">((</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="o">-</span><span class="n">phi</span><span class="p">)</span><span class="o">-</span><span class="n">s</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        <span class="k">if</span><span class="p">(</span><span class="n">p_0</span><span class="o">*</span><span class="n">q_0</span><span class="o">==</span><span class="n">n</span><span class="p">):</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>            <span class="k">return</span> <span class="n">p_0</span><span class="p">,</span><span class="n">q_0</span>
+</span></code></pre></div>
+<p>还有就是前面得到<strong>渐进分数</strong>的 python 实现：</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">p_prev2</span><span class="p">,</span><span class="n">p_prev1</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">q_prev2</span><span class="p">,</span><span class="n">q_prev1</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">for</span> <span class="n">ak</span> <span class="ow">in</span> <span class="n">a</span><span class="p">:</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">pk</span><span class="o">=</span><span class="n">ak</span><span class="o">*</span><span class="n">p_prev1</span><span class="o">+</span><span class="n">p_prev2</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">qk</span><span class="o">=</span><span class="n">ak</span><span class="o">*</span><span class="n">q_prev1</span><span class="o">+</span><span class="n">q_prev2</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="n">k</span><span class="p">,</span><span class="n">d</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span><span class="n">qk</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="n">p_prev2</span><span class="p">,</span> <span class="n">p_prev1</span> <span class="o">=</span> <span class="n">p_prev1</span><span class="p">,</span><span class="n">pk</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="n">q_prev2</span><span class="p">,</span> <span class="n">q_prev1</span> <span class="o">=</span> <span class="n">q_prev1</span><span class="p">,</span><span class="n">qk</span>
+</span></code></pre></div>
+<p>全部整合起来就是：</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">isqrt</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">Crypto.Util.number</span><span class="w"> </span><span class="kn">import</span> <span class="n">long_to_bytes</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">n</span> <span class="o">=</span> <span class="mi">139876713730007196026434176789500026576769749314913182760974356374683220985374822850398600216017199869685233453480607939105830798796346114022205643231654159085969285618687237650498245251284854173330768627180873989368324661559153541135617616754519930169724543081785791928320574853041723666443407480579037900039</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">e</span> <span class="o">=</span> <span class="mi">85531201833010833094545284002398883577663493461294159146203436803672356560088906692043774479358049815940712451815508706286742864613837436925172378917589001265927175777093045307591820711854116482099559403391857766537271366826048820158919684351900359954786919741472763154282131365977264059687809076324408458571</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="n">c</span> <span class="o">=</span> <span class="mi">72197672243763203078540009051138001555774641890485760178874903809940072992604303791410214528393140608937729470910715082339868800418836030363380319432540156562243350806924071407229490115699123306006120301695930500029220992471561959943618428142624738754571086279511149381036018380158933590136714540676621774562</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="n">p</span><span class="o">=</span><span class="n">e</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="n">q</span><span class="o">=</span><span class="n">n</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="n">a</span><span class="o">=</span><span class="p">[]</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="k">while</span> <span class="n">q</span><span class="p">:</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>    <span class="n">a</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p</span><span class="o">//</span><span class="n">q</span><span class="p">)</span>
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>    <span class="n">p</span><span class="p">,</span><span class="n">q</span><span class="o">=</span><span class="n">q</span><span class="p">,</span><span class="n">p</span><span class="o">%</span><span class="n">q</span>
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>
+</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="n">p_prev2</span><span class="p">,</span><span class="n">p_prev1</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span>
+</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a><span class="n">q_prev2</span><span class="p">,</span><span class="n">q_prev1</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span>
+</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="k">for</span> <span class="n">ak</span> <span class="ow">in</span> <span class="n">a</span><span class="p">:</span>
+</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>    <span class="n">pk</span><span class="o">=</span><span class="n">ak</span><span class="o">*</span><span class="n">p_prev1</span><span class="o">+</span><span class="n">p_prev2</span>
+</span><span id="__span-8-20"><a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>    <span class="n">qk</span><span class="o">=</span><span class="n">ak</span><span class="o">*</span><span class="n">q_prev1</span><span class="o">+</span><span class="n">q_prev2</span>
+</span><span id="__span-8-21"><a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a>    <span class="n">k</span><span class="p">,</span><span class="n">d</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span><span class="n">qk</span>
+</span><span id="__span-8-22"><a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a>    <span class="n">p_prev2</span><span class="p">,</span> <span class="n">p_prev1</span> <span class="o">=</span> <span class="n">p_prev1</span><span class="p">,</span><span class="n">pk</span>
+</span><span id="__span-8-23"><a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a>    <span class="n">q_prev2</span><span class="p">,</span> <span class="n">q_prev1</span> <span class="o">=</span> <span class="n">q_prev1</span><span class="p">,</span><span class="n">qk</span>
+</span><span id="__span-8-24"><a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a>
+</span><span id="__span-8-25"><a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a>    <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>  <span class="c1">#这里，由于一开始的第一个连分数系数是0，导致k=0出现除零异常。有就跳过即可</span>
+</span><span id="__span-8-26"><a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a>        <span class="k">continue</span>
+</span><span id="__span-8-27"><a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a>
+</span><span id="__span-8-28"><a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a>    <span class="k">if</span> <span class="p">(</span><span class="n">e</span> <span class="o">*</span> <span class="n">d</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span id="__span-8-29"><a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a>        <span class="n">phi</span> <span class="o">=</span> <span class="p">(</span><span class="n">e</span> <span class="o">*</span> <span class="n">d</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="n">k</span>
+</span><span id="__span-8-30"><a id="__codelineno-8-30" name="__codelineno-8-30" href="#__codelineno-8-30"></a>        <span class="n">disc</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">phi</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">n</span>
+</span><span id="__span-8-31"><a id="__codelineno-8-31" name="__codelineno-8-31" href="#__codelineno-8-31"></a>        <span class="k">if</span> <span class="p">(</span><span class="n">disc</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">):</span>
+</span><span id="__span-8-32"><a id="__codelineno-8-32" name="__codelineno-8-32" href="#__codelineno-8-32"></a>            <span class="n">s</span> <span class="o">=</span> <span class="n">isqrt</span><span class="p">(</span><span class="n">disc</span><span class="p">)</span>
+</span><span id="__span-8-33"><a id="__codelineno-8-33" name="__codelineno-8-33" href="#__codelineno-8-33"></a>            <span class="n">p_0</span> <span class="o">=</span> <span class="p">((</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">phi</span><span class="p">)</span> <span class="o">+</span> <span class="n">s</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+</span><span id="__span-8-34"><a id="__codelineno-8-34" name="__codelineno-8-34" href="#__codelineno-8-34"></a>            <span class="n">q_0</span> <span class="o">=</span> <span class="p">((</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">phi</span><span class="p">)</span> <span class="o">-</span> <span class="n">s</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+</span><span id="__span-8-35"><a id="__codelineno-8-35" name="__codelineno-8-35" href="#__codelineno-8-35"></a>            <span class="k">if</span> <span class="p">(</span><span class="n">p_0</span> <span class="o">*</span> <span class="n">q_0</span> <span class="o">==</span> <span class="n">n</span><span class="p">):</span>
+</span><span id="__span-8-36"><a id="__codelineno-8-36" name="__codelineno-8-36" href="#__codelineno-8-36"></a>                <span class="n">m</span><span class="o">=</span><span class="nb">pow</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="n">d</span><span class="p">,</span><span class="n">n</span><span class="p">)</span>
+</span><span id="__span-8-37"><a id="__codelineno-8-37" name="__codelineno-8-37" href="#__codelineno-8-37"></a>                <span class="nb">print</span><span class="p">(</span><span class="n">long_to_bytes</span><span class="p">(</span><span class="n">m</span><span class="p">))</span>
+</span></code></pre></div>
+<p>输出：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>b'zypc{ad5aeefa-6606-4a71-baf6-179c5ed060a9}'
+</span></code></pre></div>
+<p>吃个饭估计就忘光了……</p>
+<h2 id="_7">简单连分数</h2>
+<p>^879e74</p>
+<p>形如：</p>
+<div class="arithmatex">\[
+a_1+\frac{b_1}{a_2+\frac{b_2}{a_3+\frac{b_3}{a_4+...}}}
+\]</div>
+<p>被称为<strong>连分数</strong>，而下面的：</p>
+<div class="arithmatex">\[
+a_1+\frac{1}{a_2+\frac{1}{a_3+\frac{1}{a_4+...}}}
+\]</div>
+<p>则被称作<strong>简单连分数</strong>。其中分为<strong>有限简单连分数</strong>以及<strong>无限简单连分数</strong>。其中 <span class="arithmatex">\(a_1\)</span> 到 <span class="arithmatex">\(a_k\)</span> 都是整数。</p>
+<p>我们定义：</p>
+<div class="arithmatex">\[
+[a_1,a_2,a_3,\dots,a_k]=a_1+\frac{1}{a_2+\frac{1}{a_3+\frac{1}{\ddots+\frac{1}{a_k}}}}
+\]</div>
+<p>称上式为简单连分数 <span class="arithmatex">\([a_1,a_2,a_3,\dots,a_k]\)</span> 的第 k 个<strong>渐进分数</strong></p>
+<p>对于无限简单连分数，记：</p>
+<div class="arithmatex">\[
+[a_1,a_2,a_3,\dots,a_k]=\frac{p_k}{q_k}
+\]</div>
+<p>为了得到渐进分数的递推式，先列出前面几项：</p>
+<div class="arithmatex">\[
+\frac{p_1}{q_1}=\frac{a_1}{1}\\
+\frac{p_2}{q_2}=a_1+\frac{1}{a_2}=\frac{a_1a_2+1}{a_2}\\
+\frac{p_3}{q_3}=a_1+\frac{1}{a_2+\frac{1}{a_3}}=\frac{a_3(a_1a_2+1)+a_1}{a_2a_3+1}\\
+\]</div>
+<p>好像有点不太明显，如果再加两项呢（貌似不能这么写）？</p>
+<div class="arithmatex">\[
+\begin{gather}
+\frac{p_{-1}}{q_{-1}}=\frac{0}{1}\\
+\frac{p_0}{q_0}=\frac{1}{0}\\
+\frac{p_1}{q_1}=\frac{a_1}{1}\\
+\frac{p_2}{q_2}=a_1+\frac{1}{a_2}=\frac{a_1a_2+1}{a_2}\\
+\frac{p_3}{q_3}=a_1+\frac{1}{a_2+\frac{1}{a_3}}=\frac{a_3(a_1a_2+1)+a_1}{a_2a_3+1}\\
+\end{gather}
+\]</div>
+<p>这么写的目的是得到使得<strong>递推公式</strong>看上去更加直观：</p>
+<div class="arithmatex">\[
+p_k=a_kp_{k-1}+p_{k-2}\\
+q_k=a_kq_{k-1}+q_{k-2}
+\]</div>
+<p>如果去掉前面 k=-1 和 k=0 两项，还需要满足 k&gt;=3</p>
+<h1 id="coppersmith">Coppersmith 攻击</h1>
+<p>给格密码部分开个头：<strong>格密码是什么？</strong></p>
+<p>不知道喵</p>
+<h2 id="zyctf-copper">ZYCTF | COPPER!!!</h2>
+<blockquote>
+<p>附件：task.py</p>
+<p>Coppersmith 是一种用来求解多项式方程小根的方法</p>
+</blockquote>
+<p>题目的 task.py 如下：</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">Crypto.Util.number</span><span class="w"> </span><span class="kn">import</span> <span class="n">bytes_to_long</span><span class="p">,</span> <span class="n">getPrime</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">secret</span><span class="w"> </span><span class="kn">import</span> <span class="n">flag</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">m</span> <span class="o">=</span> <span class="n">bytes_to_long</span><span class="p">(</span><span class="n">flag</span><span class="p">)</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="n">p</span> <span class="o">=</span> <span class="n">getPrime</span><span class="p">(</span><span class="mi">512</span><span class="p">)</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="n">q</span> <span class="o">=</span> <span class="n">getPrime</span><span class="p">(</span><span class="mi">512</span><span class="p">)</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="n">n</span> <span class="o">=</span> <span class="n">p</span> <span class="o">*</span> <span class="n">q</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="n">e</span> <span class="o">=</span> <span class="mi">65537</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="n">c</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"n = </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"c = </span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"gift = </span><span class="si">{</span><span class="n">p</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">242</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">242</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="c1"># n = 140327665931428241706507247511826886093740217602461830887409831500907969733799184229464348140160717878309720399630609215454541244678351056811787417196168382507927421098335348193151253309598658732867196073226290597125288893904368001961122132820607200984760479764946667413007554875074320153039722778153742311461</span>
+</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="c1"># c = 74995704456616820719100690057322421247346194574347593684166139608717332377476192115661760565358462457408691247204954542529153656305113007784985375119964290114236210309445462433459829367216332501983787074197719310702291526862513283453963097700207339607157037260835500137765970074635321455786959911253844517767</span>
+</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="c1"># gift = 10624933113294618279573202784441760013655396375905613681685286099208112761702666800205202039706203159304470097907734264202015597857475766737342007968006144</span>
+</span></code></pre></div>
+<p>看似是正常的 RSA，但是 n 的因子 p 却缺失了它的低 242 位：左移丢失 242 位，右移使得原来的 242 位<strong>全部变成了 0</strong>。因此可以得到：</p>
+<div class="arithmatex">\[
+p=gift+x
+\]</div>
+<p>p 是 n 的一个<strong>根</strong>，于是我们的目的就是根据已知的 n 和有关 p 的表达式，计算出一些<strong>大概</strong>的 p，再验证他们是否是真的 p（n%p==0）。这就是 Coppersmith 算法，在 sagemath 官方网页中是这么说的：</p>
+<blockquote>
+<p>Let <strong>N</strong> be the characteristic of the base ring this polynomial is defined over. This method returns small roots of this polynomial <strong>modulo some factor b of N</strong>, with the constraint that <strong>b ≥ N^beta</strong>.</p>
+</blockquote>
+<p>翻译过来就是：</p>
+<blockquote>
+<p><strong>设 N 是这个多项式所定义的基础环的特征。此方法返回该多项式在 N 的某个因子 b 模下的小根，约束条件是 b ≥ N^beta。</strong></p>
+</blockquote>
+<p>只要我们给 <code>p=gift+x</code> 上几层<strong>约束</strong>，类似与前面的 <a href="####&gt;&gt;py打包与z3约束求解">&gt;&gt;py打包与z3约束求解</a>。</p>
+<p>基于多项式 <code>f=gift+x</code> 是有<strong>肯定</strong>一个较小的根的，我们可以使用 sage 中的 <code>small_roots()</code> 工具来求解，依据现在已知的信息可以得到：</p>
+<ul>
+<li>作为多项式的根，x 是<strong>小于</strong> <code>2^242</code> 的</li>
+<li>作为 n 的一个因子，p 是在 <code>n^0.5</code> 附近的</li>
+</ul>
+<p>于是代码部分就像这样：</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">roots</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">small_roots</span><span class="p">(</span><span class="n">X</span><span class="o">=</span><span class="mi">2</span><span class="o">^</span><span class="n">kbits</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="n">beta</span><span class="p">,</span> <span class="n">epsilon</span><span class="o">=</span><span class="n">eps</span><span class="p">)</span>
+</span></code></pre></div>
+<p><code>kbits</code> 的值为 242，表示这个根 x 最大不会超过 <code>2^kbits</code>；<code>beta</code> 表示这个 p 的占比，占 n 的 <code>^beta</code>，比如 <code>beta=0.5</code> 代表<strong>至少 p 的大小是 n 开二次方</strong>。而 <code>epsilon</code> 代表 <code>small_roots()</code> 在计算时的精度，这个值越小，计算的越精确，至少在 <code>0.03</code> 左右。</p>
+<p>避免由于模糊的约束导致的反复修改，我们可以使用嵌套 for 循环，在不同的 beta 和 epsilon 下计算，即：</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">for</span> <span class="n">beta</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.49</span><span class="p">,</span> <span class="mf">0.48</span><span class="p">,</span> <span class="mf">0.45</span><span class="p">,</span> <span class="mf">0.40</span><span class="p">]:</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="k">for</span> <span class="n">eps</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">]:</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>        <span class="n">roots</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">small_roots</span><span class="p">(</span><span class="n">X</span><span class="o">=</span><span class="mi">2</span><span class="o">^</span><span class="n">kbits</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="n">beta</span><span class="p">,</span> <span class="n">epsilon</span><span class="o">=</span><span class="n">eps</span><span class="p">)</span>
+</span></code></pre></div>
+<p>然后是构建计算的<strong>环境</strong>，先创建一个<strong>多项式环（PolynomialRing）</strong>：</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">PR</span><span class="o">.&lt;</span><span class="n">x</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">PolynomialRing</span><span class="p">(</span><span class="n">Zmod</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+</span></code></pre></div>
+<p>目的是搭建一个<strong>模 n</strong> 的环境，以及定义一个未知数 <code>x</code>。</p>
+<p>接下来是定义 f，他是由一个同余式转化而来的，即：</p>
+<div class="arithmatex">\[
+p=gift+x\equiv 0 \pmod p
+\]</div>
+<p>因为 gift+x 就等于 p，所以显然成立。</p>
+<p>最后是判断和输出。判断这个 p 是否为我们要的 p（n%p==0?），找到了就输出 p。</p>
+<p>代码如下~</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">n</span> <span class="o">=</span> <span class="mi">140327665931428241706507247511826886093740217602461830887409831500907969733799184229464348140160717878309720399630609215454541244678351056811787417196168382507927421098335348193151253309598658732867196073226290597125288893904368001961122132820607200984760479764946667413007554875074320153039722778153742311461</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="n">gift</span> <span class="o">=</span> <span class="mi">10624933113294618279573202784441760013655396375905613681685286099208112761702666800205202039706203159304470097907734264202015597857475766737342007968006144</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="n">kbits</span> <span class="o">=</span> <span class="mi">242</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="n">PR</span><span class="o">.&lt;</span><span class="n">x</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">PolynomialRing</span><span class="p">(</span><span class="n">Zmod</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="n">f</span> <span class="o">=</span> <span class="n">gift</span> <span class="o">+</span> <span class="n">x</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="k">for</span> <span class="n">beta</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.49</span><span class="p">,</span> <span class="mf">0.48</span><span class="p">,</span> <span class="mf">0.45</span><span class="p">,</span> <span class="mf">0.40</span><span class="p">]:</span>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>    <span class="k">for</span> <span class="n">eps</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">]:</span>
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>        <span class="n">roots</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">small_roots</span><span class="p">(</span><span class="n">X</span><span class="o">=</span><span class="mi">2</span><span class="o">^</span><span class="n">kbits</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="n">beta</span><span class="p">,</span> <span class="n">epsilon</span><span class="o">=</span><span class="n">eps</span><span class="p">)</span>
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>        <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">roots</span><span class="p">:</span>
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>            <span class="n">p</span> <span class="o">=</span> <span class="n">gift</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>            <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">p</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>                <span class="nb">print</span><span class="p">(</span><span class="s2">"找到啦啦啦"</span><span class="p">)</span>
+</span><span id="__span-14-17"><a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>                <span class="nb">print</span><span class="p">(</span><span class="s2">"p ="</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+</span><span id="__span-14-18"><a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a>                <span class="n">exit</span><span class="p">()</span>
+</span></code></pre></div>
+<h1 id="hastads-broadcast-attack">广播攻击（Håstad's Broadcast Attack）</h1>
+<p>一种针对于 RSA 中的小指数 e 的攻击</p>
+<p>先举一个很简单的例子：</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">gmpy2</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">Crypto.Util.number</span><span class="w"> </span><span class="kn">import</span> <span class="n">long_to_bytes</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="n">n</span><span class="o">=</span><span class="mi">112896994094913270098070677396564370704694895431012576975357522727462774587867013801105192423730520519198131490657287068619190894111267653742493928206902431239975788123542280278906631163485323714761024613164770592805221255938383276660556203739651565998359224842876112175441863890347986976116228223261556418123</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="n">c</span><span class="o">=</span><span class="mi">883853740001170114547405185083520866092697</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="n">e</span><span class="o">=</span><span class="mi">3</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="n">m</span><span class="p">,</span><span class="n">exact</span><span class="o">=</span><span class="n">gmpy2</span><span class="o">.</span><span class="n">iroot</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">long_to_bytes</span><span class="p">(</span><span class="n">m</span><span class="p">))</span>
+</span></code></pre></div>
+<p>输出：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>b'WHOAMI'
+</span></code></pre></div>
+<p>原理很简单：</p>
+<p>RSA 加密如下：</p>
+<div class="arithmatex">\[
+c=m^e\pmod n
+\]</div>
+<p>一般来说，<span class="arithmatex">\(m^e\)</span> 是一个相当大的数；但当 e 很小时，小到满足 <span class="arithmatex">\(m^e&lt;n\)</span>，那么就有：</p>
+<div class="arithmatex">\[
+c=m^e
+\]</div>
+<p>只需要知道 c 就可以恢复出 m。</p>
+<p><strong>广播攻击</strong>是什么？</p>
+<p>如果攻击者可以得到同一个 m 在不同模数下的密文，就可以利用<strong>中国剩余定理</strong>将多个同余方程合并，得到一个新的同余式，如下：</p>
+<div class="arithmatex">\[
+x\equiv c_i \pmod {N_i} ,i=1,2,\cdots k
+\]</div>
+<p>得到<strong>唯一解</strong>：</p>
+<div class="arithmatex">\[
+x\equiv m^e \pmod {N_1N_2\cdots N_k}
+\]</div>
+<p>话说，中国剩余定理是什么……？</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sympy.ntheory.modular</span><span class="w"> </span><span class="kn">import</span> <span class="n">crt</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="c1">#模数列表，余数列表</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">crt</span><span class="p">([],[])</span>
+</span></code></pre></div>
+<h2 id="26">26 班超杯决赛 | 旧机房的相邻回执</h2>
+<p>附件</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a># 旧机房三份回执 · RSA 广播参数
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a># c = m^3 mod n
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>e = 3
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>n1 = 82d943c4d890804e77c009facdcb350c1f21233cd9df8eb9369275ebf2cfcc6645c1a1c1b8359c14be4f0c3d1871a7f503def409f28b089a0a201bfe063845a7
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>c1 = 4e4707dc1acb1caee83ddf7ed2beedfc4237b9fc41b57b52b466f0a7c402bbe8661a74de0c6fc4f62bac4d6b9bd57f3a685ef7b6661a5632a8b81ebfddd30b00
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>n2 = 65561ff58aa4408e7ec81c123708af367de6724fff37d2c7342c43240a957ab8ca04b40c3cc42fe6bccfc8dcec5d1e1f1214d2474b859497ae40a3a4c6a3e405
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>c2 = 6c1fbb4fc90a39cc29b50681ac46bd62e745b6cc20d39462ac259c265d9cca096e4766c9a40f89bfb0d82d0ec850603ac0b03dfd1ddd4973d6029b216affb4e
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>n3 = 6f9023141e603e89d165beca20d2ed336f19462c83d4148564fb3052c18ce8bcc5f0f8b0530eaa8333ba19641ca9dbf6c2b81169a8770cdb5969fae4505398d5
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>c3 = d47f8a776bdae9d09f9408ca02b9fc60e3dee08d77433720a0436252ed3da5d0315bbc0b72c145326d09bb046f94e7e05953ccbf0b28abc92841ff763b2611a
+</span></code></pre></div>
+<p>目的就是得到三个同余方程，合并，计算唯一解，最后开方。</p>
+<p>方程如下：</p>
+<div class="arithmatex">\[
+\begin{gather}
+m^3\equiv c_1\pmod {n_1}\\
+m^3\equiv c_2\pmod {n_2}\\
+m^3\equiv c_3\pmod {n_3}\\
+\end{gather}
+\]</div>
+<p>然后计算公钥的积：</p>
+<div class="arithmatex">\[
+\begin{gather}
+N=n_1\cdot n_2 \cdot n_3\\
+m_1=\frac{N}{n_1}\\
+m_2=\frac{N}{n_2}\\
+m_3=\frac{N}{n_3}\\
+\end{gather}
+\]</div>
+<p>然后计算各自在对应的公钥下的模逆：</p>
+<div class="arithmatex">\[
+m_1^{-1}m_1\equiv 1\pmod{n_1}\\
+m_2^{-1}m_2\equiv 1\pmod{n_2}\\
+m_3^{-1}m_3\equiv 1\pmod{n_3}\\
+\]</div>
+<p>得到 <span class="arithmatex">\(m_1^{-1}\)</span>，<span class="arithmatex">\(m_2^{-1}\)</span>，<span class="arithmatex">\(m_3^{-1}\)</span> 后，计算：</p>
+<div class="arithmatex">\[
+v_1=m_1m_1^{-1}\\
+v_2=m_2m_2^{-1}\\
+v_3=m_3m_3^{-1}\\
+\]</div>
+<p>最后得到唯一解 <span class="arithmatex">\(m^3\)</span>：</p>
+<div class="arithmatex">\[
+m^3=c_1v_1+c_2v_2+c_3v_3
+\]</div>
+<p>不要忘了给 <span class="arithmatex">\(m^3\)</span> 取模 N 后再开三次方根。</p>
+<p>程序如下：</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">gmpy2</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">Crypto.Util.number</span><span class="w"> </span><span class="kn">import</span> <span class="n">long_to_bytes</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="n">e</span> <span class="o">=</span> <span class="mi">3</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="n">n1</span> <span class="o">=</span> <span class="mh">0x82d943c4d890804e77c009facdcb350c1f21233cd9df8eb9369275ebf2cfcc6645c1a1c1b8359c14be4f0c3d1871a7f503def409f28b089a0a201bfe063845a7</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="n">c1</span> <span class="o">=</span> <span class="mh">0x4e4707dc1acb1caee83ddf7ed2beedfc4237b9fc41b57b52b466f0a7c402bbe8661a74de0c6fc4f62bac4d6b9bd57f3a685ef7b6661a5632a8b81ebfddd30b00</span>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="n">n2</span> <span class="o">=</span> <span class="mh">0x65561ff58aa4408e7ec81c123708af367de6724fff37d2c7342c43240a957ab8ca04b40c3cc42fe6bccfc8dcec5d1e1f1214d2474b859497ae40a3a4c6a3e405</span>
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="n">c2</span> <span class="o">=</span> <span class="mh">0x6c1fbb4fc90a39cc29b50681ac46bd62e745b6cc20d39462ac259c265d9cca096e4766c9a40f89bfb0d82d0ec850603ac0b03dfd1ddd4973d6029b216affb4e</span>
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="n">n3</span> <span class="o">=</span> <span class="mh">0x6f9023141e603e89d165beca20d2ed336f19462c83d4148564fb3052c18ce8bcc5f0f8b0530eaa8333ba19641ca9dbf6c2b81169a8770cdb5969fae4505398d5</span>
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="n">c3</span> <span class="o">=</span> <span class="mh">0xd47f8a776bdae9d09f9408ca02b9fc60e3dee08d77433720a0436252ed3da5d0315bbc0b72c145326d09bb046f94e7e05953ccbf0b28abc92841ff763b2611a</span>
+</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>
+</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="n">N</span> <span class="o">=</span> <span class="n">n1</span> <span class="o">*</span> <span class="n">n2</span> <span class="o">*</span> <span class="n">n3</span>
+</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>
+</span><span id="__span-19-14"><a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a><span class="n">m1</span> <span class="o">=</span> <span class="n">N</span> <span class="o">//</span> <span class="n">n1</span>
+</span><span id="__span-19-15"><a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a><span class="n">m2</span> <span class="o">=</span> <span class="n">N</span> <span class="o">//</span> <span class="n">n2</span>
+</span><span id="__span-19-16"><a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a><span class="n">m3</span> <span class="o">=</span> <span class="n">N</span> <span class="o">//</span> <span class="n">n3</span>
+</span><span id="__span-19-17"><a id="__codelineno-19-17" name="__codelineno-19-17" href="#__codelineno-19-17"></a>
+</span><span id="__span-19-18"><a id="__codelineno-19-18" name="__codelineno-19-18" href="#__codelineno-19-18"></a><span class="n">y1</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">m1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">n1</span><span class="p">)</span>
+</span><span id="__span-19-19"><a id="__codelineno-19-19" name="__codelineno-19-19" href="#__codelineno-19-19"></a><span class="n">y2</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">m2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">n2</span><span class="p">)</span>
+</span><span id="__span-19-20"><a id="__codelineno-19-20" name="__codelineno-19-20" href="#__codelineno-19-20"></a><span class="n">y3</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">m3</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">n3</span><span class="p">)</span>
+</span><span id="__span-19-21"><a id="__codelineno-19-21" name="__codelineno-19-21" href="#__codelineno-19-21"></a>
+</span><span id="__span-19-22"><a id="__codelineno-19-22" name="__codelineno-19-22" href="#__codelineno-19-22"></a><span class="n">c_1</span> <span class="o">=</span> <span class="n">m1</span> <span class="o">*</span> <span class="n">y1</span>
+</span><span id="__span-19-23"><a id="__codelineno-19-23" name="__codelineno-19-23" href="#__codelineno-19-23"></a><span class="n">c_2</span> <span class="o">=</span> <span class="n">m2</span> <span class="o">*</span> <span class="n">y2</span>
+</span><span id="__span-19-24"><a id="__codelineno-19-24" name="__codelineno-19-24" href="#__codelineno-19-24"></a><span class="n">c_3</span> <span class="o">=</span> <span class="n">m3</span> <span class="o">*</span> <span class="n">y3</span>
+</span><span id="__span-19-25"><a id="__codelineno-19-25" name="__codelineno-19-25" href="#__codelineno-19-25"></a>
+</span><span id="__span-19-26"><a id="__codelineno-19-26" name="__codelineno-19-26" href="#__codelineno-19-26"></a><span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="n">c1</span><span class="o">*</span><span class="n">c_1</span> <span class="o">+</span> <span class="n">c2</span><span class="o">*</span><span class="n">c_2</span> <span class="o">+</span> <span class="n">c3</span><span class="o">*</span><span class="n">c_3</span><span class="p">)</span> <span class="o">%</span> <span class="n">N</span>
+</span><span id="__span-19-27"><a id="__codelineno-19-27" name="__codelineno-19-27" href="#__codelineno-19-27"></a>
+</span><span id="__span-19-28"><a id="__codelineno-19-28" name="__codelineno-19-28" href="#__codelineno-19-28"></a><span class="n">x</span><span class="p">,</span> <span class="n">exact</span> <span class="o">=</span> <span class="n">gmpy2</span><span class="o">.</span><span class="n">iroot</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</span><span id="__span-19-29"><a id="__codelineno-19-29" name="__codelineno-19-29" href="#__codelineno-19-29"></a>
+</span><span id="__span-19-30"><a id="__codelineno-19-30" name="__codelineno-19-30" href="#__codelineno-19-30"></a><span class="nb">print</span><span class="p">(</span><span class="n">long_to_bytes</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+</span><span id="__span-19-31"><a id="__codelineno-19-31" name="__codelineno-19-31" href="#__codelineno-19-31"></a><span class="nb">print</span><span class="p">(</span><span class="n">exact</span><span class="p">)</span>
+</span></code></pre></div>
+<p>有关中国剩余定理的证明放在初等数论那一章节讲解。</p>
+<h1 id="_8">费马分解</h1>
+<p><strong>费马分解（fermat's factorization method）可以将合数分解为两个因数的乘积</strong>，设有一个整数 n，有：</p>
+<div class="arithmatex">\[
+n=a^2-b^2\\
+n=(a+b)(a-b)
+\]</div>
+<p>设 p,q，有：</p>
+<div class="arithmatex">\[
+\begin{cases}
+p=a+b\\
+q=a-b
+\end{cases}
+\]</div>
+<p>即：</p>
+<div class="arithmatex">\[
+\begin{cases}
+a=\frac{p+q}{2}\\
+b=\frac{p-q}{2}
+\end{cases}
+\]</div>
+<p>假设 p 和 q 非常接近，则需证明：</p>
+<div class="arithmatex">\[
+b^2=a^2-n
+\]</div>
+<p>成立即可，或是：<span class="arithmatex">\(b^2\)</span> 是一个完全平方数即可</p>
+<p>a 从哪里开始取值，如下需要满足：</p>
+<div class="arithmatex">\[
+b^2=a^2-n&gt;0\\
+a&gt;\sqrt{n}
+\]</div>
+<p>即：<strong>从 <span class="arithmatex">\(a=\lceil \sqrt{n} \rceil\)</span> 开始，依次判断 <span class="arithmatex">\(b^2=a^2-n\)</span> 是否完全平方</strong></p>
+<h2 id="moectf-rsa1">moectf | 密码技术能力提升 | rsa1</h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">Crypto.Util.number</span><span class="w"> </span><span class="kn">import</span><span class="o">*</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="kn">import</span> <span class="n">nextprime</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">flag</span><span class="w"> </span><span class="kn">import</span> <span class="n">flag</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="n">m</span> <span class="o">=</span> <span class="n">bytes_to_long</span><span class="p">(</span><span class="n">flag</span><span class="p">)</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="n">p</span> <span class="o">=</span> <span class="n">getPrime</span><span class="p">(</span><span class="mi">512</span><span class="p">)</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="n">q</span> <span class="o">=</span> <span class="n">nextprime</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="n">N</span> <span class="o">=</span> <span class="n">p</span><span class="o">*</span><span class="n">q</span>
+</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="n">phi_N</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">q</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="n">e</span> <span class="o">=</span> <span class="mi">65537</span>
+</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="k">assert</span> <span class="n">GCD</span><span class="p">(</span><span class="n">e</span><span class="p">,</span><span class="n">phi_N</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+</span><span id="__span-20-13"><a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a><span class="n">d</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">e</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="n">phi_N</span><span class="p">)</span>
+</span><span id="__span-20-14"><a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a><span class="n">c</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="n">e</span><span class="p">,</span><span class="n">N</span><span class="p">)</span>
+</span><span id="__span-20-15"><a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">c</span><span class="w"> </span><span class="si">= }</span><span class="s1">'</span><span class="p">)</span>
+</span><span id="__span-20-16"><a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">N</span><span class="w"> </span><span class="si">= }</span><span class="s1">'</span><span class="p">)</span>
+</span><span id="__span-20-17"><a id="__codelineno-20-17" name="__codelineno-20-17" href="#__codelineno-20-17"></a>
+</span><span id="__span-20-18"><a id="__codelineno-20-18" name="__codelineno-20-18" href="#__codelineno-20-18"></a><span class="sd">'''</span>
+</span><span id="__span-20-19"><a id="__codelineno-20-19" name="__codelineno-20-19" href="#__codelineno-20-19"></a><span class="sd">c = 24694587387650920645996270549211207170638993154632740677659084672997106533269276167283114218006415216641778758173753050155613881125870891753812944825531433039125347447982352594932373137761585259271639546067263493692092183112083130016947631246281337375914696856286638623891178019397226234217383695239175194718</span>
+</span><span id="__span-20-20"><a id="__codelineno-20-20" name="__codelineno-20-20" href="#__codelineno-20-20"></a><span class="sd">N = 47962015206855458418156612725688458795417626954963597347756764792325394700898782582998766219844198304624745810354449960976267092231860696089438097898628350928536758251238231355081269322175805806583435953523659093358712086737791909740621824243858233262611396937190733869654279420922758507262756820538256710701</span>
+</span><span id="__span-20-21"><a id="__codelineno-20-21" name="__codelineno-20-21" href="#__codelineno-20-21"></a><span class="sd">'''</span>
+</span></code></pre></div>
+<p>使用 python 实现费马分解：
+注：python 库 <code>math</code> 中的 <code>isqrt()</code> 是向下取整</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">isqrt</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">Crypto.Util.number</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="n">c</span> <span class="o">=</span> <span class="mi">24694587387650920645996270549211207170638993154632740677659084672997106533269276167283114218006415216641778758173753050155613881125870891753812944825531433039125347447982352594932373137761585259271639546067263493692092183112083130016947631246281337375914696856286638623891178019397226234217383695239175194718</span>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="n">N</span> <span class="o">=</span> <span class="mi">47962015206855458418156612725688458795417626954963597347756764792325394700898782582998766219844198304624745810354449960976267092231860696089438097898628350928536758251238231355081269322175805806583435953523659093358712086737791909740621824243858233262611396937190733869654279420922758507262756820538256710701</span>
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="n">e</span> <span class="o">=</span> <span class="mi">65537</span>
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>
+</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="n">a</span><span class="o">=</span><span class="n">isqrt</span><span class="p">(</span><span class="n">N</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span>
+</span><span id="__span-21-10"><a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="k">while</span><span class="p">(</span><span class="mi">1</span><span class="p">):</span>
+</span><span id="__span-21-11"><a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>    <span class="n">b2</span><span class="o">=</span><span class="n">a</span><span class="o">**</span><span class="mi">2</span><span class="o">-</span><span class="n">N</span>
+</span><span id="__span-21-12"><a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>    <span class="k">if</span><span class="p">(</span><span class="n">b2</span><span class="o">==</span><span class="n">isqrt</span><span class="p">(</span><span class="n">b2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">):</span>
+</span><span id="__span-21-13"><a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a>        <span class="n">b</span><span class="o">=</span><span class="n">isqrt</span><span class="p">(</span><span class="n">b2</span><span class="p">)</span>
+</span><span id="__span-21-14"><a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a>        <span class="n">p</span><span class="o">=</span><span class="n">a</span><span class="o">+</span><span class="n">b</span>
+</span><span id="__span-21-15"><a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a>        <span class="n">q</span><span class="o">=</span><span class="n">a</span><span class="o">-</span><span class="n">b</span>
+</span><span id="__span-21-16"><a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'p=</span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s1">,q=</span><span class="si">{</span><span class="n">q</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</span><span id="__span-21-17"><a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a>        <span class="n">phi</span><span class="o">=</span><span class="p">(</span><span class="n">p</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">q</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-21-18"><a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a>        <span class="n">d</span><span class="o">=</span><span class="nb">pow</span><span class="p">(</span><span class="n">e</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="n">phi</span><span class="p">)</span>
+</span><span id="__span-21-19"><a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a>        <span class="n">m</span><span class="o">=</span><span class="nb">pow</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="n">d</span><span class="p">,</span><span class="n">N</span><span class="p">)</span>
+</span><span id="__span-21-20"><a id="__codelineno-21-20" name="__codelineno-21-20" href="#__codelineno-21-20"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">long_to_bytes</span><span class="p">(</span><span class="n">m</span><span class="p">))</span>
+</span><span id="__span-21-21"><a id="__codelineno-21-21" name="__codelineno-21-21" href="#__codelineno-21-21"></a>        <span class="k">break</span>
+</span><span id="__span-21-22"><a id="__codelineno-21-22" name="__codelineno-21-22" href="#__codelineno-21-22"></a>    <span class="n">a</span><span class="o">+=</span><span class="mi">1</span>
+</span></code></pre></div>
+<p>输出：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>p=6925461371407356165512476271965868917165025674334778340812557040158113952052408447167524762670712879684819882741049940842083092158662576506113176951255859,q=6925461371407356165512476271965868917165025674334778340812557040158113952052408447167524762670712879684819882741049940842083092158662576506113176951255839
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>b'hello'
+</span></code></pre></div>
+<h1 id="_9">共模攻击</h1>
+<p>同一个模数 n 被用于加密同一个密文 m，但使用了两个不同的公钥指数。这两个指数需要满足 <span class="arithmatex">\(gcd(e_1,e_2)=1\)</span>。</p>
+<p>因为两个指数互素，那么就存在 a,b 使得：</p>
+<div class="arithmatex">\[
+ae_1+be_2=1
+\]</div>
+<p>于是就有：</p>
+<div class="arithmatex">\[
+c_1^ac_2^b=\left(m^{e_1}\right)^a\left(m^{e_2}\right)^b=m^{e_1a+e_2b}=m
+\]</div>
+<p>那么只需要求出对应的<strong>贝祖系数</strong>就可以还原出明文 m。</p>
+<h2 id="_10">扩展欧几里得算法</h2>
+<p>一是可以直接手搓一个<strong>扩展欧几里得算法</strong>：</p>
+<p>普通的欧几里得算法如下：</p>
+<div class="arithmatex">\[
+(a,b)=\left(a,b \bmod a\right)
+\]</div>
+<p>扩展欧几里得算法：</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">euclid</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">):</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>    <span class="k">if</span> <span class="n">b</span><span class="o">==</span><span class="mi">0</span><span class="p">:</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>        <span class="k">return</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>    <span class="n">d</span><span class="p">,</span><span class="n">x1</span><span class="p">,</span><span class="n">y1</span><span class="o">=</span><span class="n">euclid</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="n">a</span><span class="o">%</span><span class="n">b</span><span class="p">)</span>
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>    <span class="n">x</span><span class="o">=</span><span class="n">y1</span>
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>    <span class="n">y</span><span class="o">=</span><span class="n">x1</span><span class="o">-</span><span class="p">(</span><span class="n">a</span><span class="o">//</span><span class="n">b</span><span class="p">)</span><span class="o">*</span><span class="n">y1</span>
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>    <span class="k">return</span> <span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">)</span>
+</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>
+</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">euclid</span><span class="p">(</span><span class="mi">123</span><span class="p">,</span><span class="mi">33</span><span class="p">))</span>
+</span></code></pre></div>
+<p>还有就是有库有相关函数：<code>gmpy2.gcdext(a,b)</code></p>
+<p>返回一个元组 <code>(d,a,b)</code> 满足 <code>a*x+b*y=d</code>，如下：</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">gmpy2</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">gmpy2</span><span class="o">.</span><span class="n">gcdext</span><span class="p">(</span><span class="mi">12312412312412412</span><span class="p">,</span><span class="mi">1321241251524</span><span class="p">))</span>
+</span></code></pre></div>
+<p>输出：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>(mpz(12), mpz(-7835662329), mpz(73019144099690))
+</span></code></pre></div>
+<p>其中 <code>mpz</code> 是 <code>gmpy2</code> 自带的高精度整数类型，在大数运算时比 python 自带的 <code>int</code> 要快的多</p>
+<p>可以使用 <code>int()</code> 强转</p>
+<p>在运算时最好先转换为 <code>mpz</code> 类型，如下：</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">a</span> <span class="o">=</span> <span class="n">gmpy2</span><span class="o">.</span><span class="n">mpz</span><span class="p">(</span><span class="n">你的大整数a</span><span class="p">)</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="n">b</span> <span class="o">=</span> <span class="n">gmpy2</span><span class="o">.</span><span class="n">mpz</span><span class="p">(</span><span class="n">你的大整数b</span><span class="p">)</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="n">g</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="n">gmpy2</span><span class="o">.</span><span class="n">gcdext</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="26_1">26 班超杯决赛 | 图书馆的旧借阅卡</h2>
+<p>附件：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a># 图书馆旧借阅卡 · RSA 公开参数
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a># c = m^e mod n，无填充
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>n = 82d943c4d890804e77c009facdcb350c1f21233cd9df8eb9369275ebf2cfcc6645c1a1c1b8359c14be4f0c3d1871a7f503def409f28b089a0a201bfe063845a7
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>e1 = 65537
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>c1 = 5b2dd3f014a8ff2d25db39fb8a8d056d92f814d5d307180b7da3973807f7aaf2f8d6904c889b69792d98c18cee67ed4d4293d275406b009cdd23d2e4d019d891
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>e2 = 17
+</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a>c2 = 2ef1a8b4e7ed14fb57cc59dec97456355abe6315aeed401fb82a3521ed2a34a2480e53c694d32661edc4749583bf872cac3e2cd45525025d930205a24583865d
+</span></code></pre></div>
+<h1 id="franklin-reiter">Franklin-Reiter 相关消息攻击</h1>
+<p>当同一对密钥加密了两条有<strong>线性关系</strong>的明文，即使使用了很强的填充，攻击者也可以直接计算出明文</p>
+<p>假设有两条密文满足：</p>
+<div class="arithmatex">\[
+m_2=k\cdot m_1+b
+\]</div>
+<p>加密明文 <span class="arithmatex">\(m_1\)</span>：</p>
+<div class="arithmatex">\[
+m_1\equiv c_1^e\pmod n
+\]</div>
+<p>以及：</p>
+<div class="arithmatex">\[
+m_2\equiv c_2^e\pmod n
+\]</div>
+<p>也就可以构造出两条多项式：</p>
+<div class="arithmatex">\[
+\begin{gather}
+f_1(x)=x^e-c_1\pmod n\\
+f_2(x)=(ax+b)^e-c_2\pmod n
+\end{gather}
+\]</div>
+<p>显然 <span class="arithmatex">\(m_1\)</span> 同时是这两个多项式的<strong>根</strong>。</p>
+<p>在代数中，如果两个多项式有公共根，那么它们的最大公因式就包含 <span class="arithmatex">\((x-m_1)\)</span> 这个因子</p>
+<p>同时由于 <code>e=3</code>，多项式的次数很低，最多不会再有其他因式了。</p>
+<p>而在 <code>sagemath</code> 中可以使用 <code>.gcd()</code> 函数求解多项式因式</p>
+<p>有关 sagemath 的内容放到：</p>
+<h2 id="_11">什么叫"多项式的最大公因式"？</h2>
+<p>举个例子：</p>
+<div class="arithmatex">\[
+\begin{gather}
+x^2-1=(x-1)(x+1)\\
+(x-1)(x+2)
+\end{gather}
+\]</div>
+<p>的最大公因式就是 <span class="arithmatex">\((x-1)\)</span></p>
+<p>如果一个多项式有一个根 <code>m</code>，那么它一定有一个因式是 <span class="arithmatex">\((x-m)\)</span></p>
+<h1 id="_12">广播攻击（带线性填充）</h1>
+<h1 id="dp">dp 泄露攻击</h1>
+<p>dp 是什么？</p>
+<p>在 RSA 解密中为了加速，通常会使用<strong>中国剩余定理</strong> [[系统5：数论#4.3 中国剩余定理]]</p>
+<div class="arithmatex">\[
+m_p=c^{d_p}\pmod p
+,m_q=c^{d_q}\pmod q
+\]</div>
+<p>其中：</p>
+<div class="arithmatex">\[
+d_p=d\pmod {(p-1)},d_q=d\pmod {(q-1)}
+\]</div>
+<p>题目如果直接给出 <code>n,e,c,dp</code>，就是最经典的 dp 泄露场景</p>
+<p>已知：</p>
+<div class="arithmatex">\[
+ed\equiv 1\pmod{(p-1)(q-1)}
+\]</div>
+<p>可以写成：</p>
+<div class="arithmatex">\[
+ed\equiv 1\pmod{(p-1)}
+\]</div>
+<p>同时有：</p>
+<div class="arithmatex">\[
+d_p\equiv d\pmod{(p-1)}
+\]</div>
+<p>那么：</p>
+<div class="arithmatex">\[
+\begin{gather}
+ed_p\equiv 1\pmod{(p-1)}\\
+ed_p=1+k(p-1)\\
+ed_p-1=k(p-1)
+\end{gather}
+\]</div>
+<p>这样就可以通过枚举 <code>k</code> 找到 <code>p</code>，也就是方法 1</p>
+<p><strong>方法 1：枚举 k</strong></p>
+<p><strong>方法 2：GCD</strong></p>
+<p>用到了<strong>费马小定理</strong>：对于不被 p 整除的底数 a，有：</p>
+<div class="arithmatex">\[
+a^{p-1}\equiv 1\pmod p
+\]</div>
+<p>可以发现 <span class="arithmatex">\(e\cdot d_p-1\)</span> 是 <span class="arithmatex">\(p-1\)</span> 的倍数，有：</p>
+<div class="arithmatex">\[
+a^{ed_p-1}\equiv a^{k(p-1)}\equiv 1^{k}\equiv 1\pmod p
+\]</div>
+<div class="arithmatex">\[
+a^{ed_p-1}-1=kp
+\]</div>
+<p>也就是说，<span class="arithmatex">\(a^{ed_p-1}-1\)</span> 是 p 的倍数，直接取他和 n 的 GCD 即可</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">gcd</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">attack_dp_gcd</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">dp</span><span class="p">):</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>    <span class="n">exponent</span> <span class="o">=</span> <span class="n">e</span> <span class="o">*</span> <span class="n">dp</span> <span class="o">-</span> <span class="mi">1</span>
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>    <span class="k">for</span> <span class="n">base</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1000</span><span class="p">):</span><span class="c1">#这里就是a</span>
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>        <span class="n">p</span> <span class="o">=</span> <span class="n">gcd</span><span class="p">(</span><span class="nb">pow</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">exponent</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a>        <span class="k">if</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="n">p</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a>            <span class="k">return</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span> <span class="o">//</span> <span class="n">p</span>
+</span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a>    <span class="k">return</span> <span class="kc">None</span>
+</span></code></pre></div>
+<h1 id="pedpcb-npbq">p,e,dp,c,b，其中 <span class="arithmatex">\(n=p^bq\)</span></h1>
+<p><strong>Takagi 方案下的 Hensel 提升（Hensel lifting）算法</strong></p>
+<p>Takagi 方案是<strong>多幂 RSA</strong>，也就是 Muti-Prime RSA 的变体 =&gt; <span class="arithmatex">\(n=p^d\cdot q\)</span></p>
+<div class="arithmatex">\[
+\begin{gather}
+m'=c^{d_p-1}\pmod p\\
+m_p=cm'\pmod p=c^{d_p}\pmod p\\
+\end{gather}
+\]</div>
+<h2 id="hensel"><strong>Hensel 提升</strong></h2>
+<p>在实数域上的<strong>牛顿迭代法</strong>：为了求出 <span class="arithmatex">\(f(x)=0\)</span> 的根，有迭代公式：</p>
+<div class="arithmatex">\[
+x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}
+\]</div>
+<p>在 <strong>hensel 提升</strong>中，假设要求解 <span class="arithmatex">\(f(x)\equiv 0\pmod {p^k}\)</span>。
+假设已经找到一个解 <span class="arithmatex">\(x_k\)</span> 满足 <span class="arithmatex">\(f(x_k)\equiv0\pmod{p^k}\)</span>
+也就是：</p>
+<div class="arithmatex">\[
+f(x_k)\equiv 0\pmod {p^k}
+\]</div>
+<div class="arithmatex">\[
+f(x_k)=A\cdot p^k
+\]</div>
+<p>希望找到一个更准确的解 <span class="arithmatex">\(x_{k+1}\)</span>，使得 <span class="arithmatex">\(f(x_{k+1})\equiv0\pmod{p^{k+1}}\)</span>
+设 <span class="arithmatex">\(x_{k+1}=x_k+t\cdot p^k\)</span>，加上一个修正项，依据就是在不损失已有精度的前提下满足：</p>
+<div class="arithmatex">\[
+x_{k+1}\equiv x_k\pmod {p^{k+1}}
+\]</div>
+<p>这样就能满足这个解能够同时满足高低精度，即不丢失低精度
+代入得到：</p>
+<div class="arithmatex">\[
+f(x_k+t\cdot p^k)
+\]</div>
+<p>使用<strong>泰勒展开</strong>：</p>
+<div class="arithmatex">\[
+f(x_k+t\cdot p^k)=f(x_k)+f'(x_k)(t\cdot p^k)+\frac{f''(x_k)}{2!}(t\cdot p^k)^2+\cdots
+\]</div>
+<p>可以发现第三项在模 <span class="arithmatex">\(p^{k+1}\)</span> 下就已经消去了，也就是：</p>
+<div class="arithmatex">\[
+f(x_k+t\cdot p^k)=f(x_k)+f'(x_k)(t\cdot p^k) \pmod {p^{k+1}}
+\]</div>
+<p>发现这和牛顿迭代法的形式是<strong>类似的</strong>！然后就是令这个式子等于 0，求解出修正量 <code>t</code>。
+利用上述已有的低精度关系式：</p>
+<div class="arithmatex">\[
+f(x_k)=A\cdot p^k
+\]</div>
+<p>得到：</p>
+<div class="arithmatex">\[
+\begin{gather}
+f(x_k)+f'(x_k)(t\cdot p^k)\equiv 0 \pmod {p^{k+1}}\\
+A\cdot p^k+f'(x_k)(t\cdot p^k)\equiv 0 \pmod {p^{k+1}}\\
+\end{gather}
+\]</div>
+<p>由于 p 是<strong>质数</strong>，可以在等式两边同时除去 p 的 k 次方</p>
+<div class="arithmatex">\[
+\begin{gather}
+A+f'(x_k)\cdot t\equiv 0 \pmod {p^{k+1}}\\
+\end{gather}
+\]</div>
+<p>移动得到：</p>
+<div class="arithmatex">\[
+\begin{gather}
+f'(x_k)\cdot t\equiv -A \pmod {p^{k+1}}\\
+t\equiv -A\cdot [f'(x_k)]^{-1} \pmod {p^{k+1}}\\
+\end{gather}
+\]</div>
+<p>求解出 <code>t</code> 后即可算出从模 <span class="arithmatex">\(p^k\)</span> 到模 <span class="arithmatex">\(p^{k+1}\)</span> 的精度提升</p>
+<p>回到 Takagi 方案的 Hensel 提升：
+要求的是：</p>
+<div class="arithmatex">\[
+\begin{gather}
+m^e\equiv c\pmod n\\
+m^e\equiv c\pmod {p^bq}
+\end{gather}
+\]</div>
+<p>根据中国剩余定理，等价于方程组：</p>
+<div class="arithmatex">\[
+\begin{cases}
+m^e\equiv c\pmod {p^b}\\
+m^e\equiv c\pmod {q}
+\end{cases}
+\]</div>
+<p><strong>什么是同余方程解的精度</strong>？假设想要解的是最高精度的方程 <span class="arithmatex">\(f(x)\equiv 0\pmod{p^3}\)</span>，
+如果可以找到 <span class="arithmatex">\(f(x_1)\equiv 0\pmod{p}\)</span>，这样只能说明 <span class="arithmatex">\(x_1\)</span> 是 p 的倍数，而并非是 <span class="arithmatex">\(p^3\)</span> 的倍数。这就是低精度的解满足低精度的方程。</p>
+<p><strong>什么是牛顿迭代法</strong>？
+利用函数的一阶导数，通过切线逼近来逐步逼近方程的根
+设 <span class="arithmatex">\(f:\mathbb R \rightarrow \mathbb R\)</span> 可微，要求解 f(x)=0，假设 <span class="arithmatex">\(x_k\)</span> 是当前近似根，在 <span class="arithmatex">\(x_k\)</span> 处作 f 的切线：</p>
+<div class="arithmatex">\[
+y=f(x_k)+f'(x_k)(x-x_k)
+\]</div>
+<p>令 y=0：</p>
+<div class="arithmatex">\[
+x_{k+1}=x_k-\frac{f(x_k)}{f'(x_k)},k=0,1,2,\cdots
+\]</div>
+<p><strong>泰勒展开</strong></p>
+<p><span class="arithmatex">\(f(x)\)</span> 在 <span class="arithmatex">\(x=a\)</span> 处的泰勒展开公式：</p>
+<div class="arithmatex">\[
+f(x)=f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2+\cdots
+\]</div>
+<h1 id="_13">参考</h1>
+<p><a href="https://ctf-wiki.org/crypto/asymmetric/rsa/rsa_theory">RSA 介绍 - CTF Wiki</a>
+<a href="https://chat.deepseek.com/a/chat/s/a171d67f-9ce9-414c-9cb3-30962f6d8388">RSA同余式证明 - DeepSeek</a>
+《公钥密码学的数学基础》王小云 等著\
+<a href="https://oi-wiki.org/math/number-theory/gcd/">最大公约数 - OI Wiki</a>
+<a href="https://oi-wiki.org/math/number-theory/crt/">中国剩余定理 - OI Wiki</a></p>
+<h1 id="_14">结语</h1>
+<p>还没想好</p>
+<h1 id="_15">一些补充</h1>
+<h2 id="pkcs1">PKCS#1</h2>
+<p>一种公钥密码学标准</p>
+<h2 id="crt">CRT 加速</h2>
+<p>思路：把一个大模数的模幂拆成两个小模数的模幂，分别算完再用 CRT 合并</p>
+<p>其中模幂的代价大致<strong>和模数的位长成正比</strong></p>
+<ol>
+<li>预计算</li>
+</ol>
+<p>给定私钥 (n,d) 和因子 <code>p</code>，<code>q</code></p>
+<div class="arithmatex">\[
+\begin{gather}
+dp=d \pmod {(p-1)}\\
+dq=d \pmod {(q-1)}\\
+qinv=q^{-1}\pmod p
+\end{gather}
+\]</div>
+<p>其中 <code>dp</code>，<code>dq</code>，<code>qinv</code> 是 CRT 加速的参数，通常直接存放在私钥文件中（PKCS#1 的私钥格式就包含这些字段）</p>
+<ol>
+<li>解密时（对每个密文 <code>c</code>）</li>
+</ol>
+<div class="arithmatex">\[
+\begin{gather}
+m_1=c^{dp}\pmod p\\
+m_2=c^{dq}\pmod q\\
+h=qinv\cdot (m_1 -m_2)\pmod p\\
+m=m_2+h\cdot q
+\end{gather}
+\]</div>
+<p>可以找到 <span class="arithmatex">\(m_1\)</span>，<span class="arithmatex">\(m_2\)</span> 满足：</p>
+<div class="arithmatex">\[
+\begin{gather}
+m\equiv m_1\pmod p\\
+m\equiv m_2\pmod q
+\end{gather}
+\]</div>
+<p>由于 p，q 之间是互质的，CRT 保证这个 <code>m</code> 是唯一的</p>
+<div class="arithmatex">\[
+dp=d\pmod {(p-1)}
+\]</div>
+<div class="arithmatex">\[
+dp=d+k(p-1)
+\]</div>
+<div class="arithmatex">\[
+d=dp-k(p-1)
+\]</div>
+<p>然后涉及到<strong>费马小定理</strong>：</p>
+<div class="arithmatex">\[
+c^d=c^{dp-k(p-1)}=c^{dp}\cdot c^{k(p-1)}\equiv c^{dp}\pmod p
+\]</div>
+<p>也就是：</p>
+<div class="arithmatex">\[
+m\equiv m_1\pmod p
+\]</div>
+<p>最后的公式就不推了</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":[],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"已复制","clipboard.copy":"复制","clipboard.error":"Could not copy to clipboard","search.result.more.one":"在该页上还有 1 个符合条件的结果","search.result.more.other":"在该页上还有 # 个符合条件的结果","search.result.none":"没有找到符合条件的结果","search.result.one":"找到 1 个符合条件的结果","search.result.other":"# 个符合条件的结果","search.result.placeholder":"键入以开始搜索","search.result.term.missing":"缺少","select.version":"选择当前版本"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
