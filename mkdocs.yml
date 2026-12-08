@@ -1,0 +1,22 @@
+site_name: My Docs
+nav:
+  - 首页: index.md
+  - 文章: first.md
+  - RSA学习笔记: RSA学习笔记.md
+theme:
+  name: material
+  language: zh
+
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight:
+      anchor_linenums: true      # 为行号添加锚点，方便链接
+      line_spans: __span        # 优化行号的 HTML 结构
+      pygments_lang_class: true # 为代码块添加语言类名，方便 CSS 定制
+  - pymdownx.inlinehilite       # 支持行内代码高亮
+  - pymdownx.superfences        # 允许在代码块中嵌套其他 Markdown 语法
+      
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
