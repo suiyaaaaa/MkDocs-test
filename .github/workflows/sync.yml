@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   sync:
@@ -34,8 +35,6 @@ jobs:
             --header "Authorization=$TOKEN" --transport http --scope home
           mcporter config add sheet-mcp "https://docs.qq.com/api/v6/sheet/mcp" \
             --header "Authorization=$TOKEN" --transport http --scope home
-          echo "--- 配置验证 ---"
-          cat ~/.mcporter/mcporter.json
 
       - name: Fetch & build markdown
         env:
@@ -50,3 +49,10 @@ jobs:
           git diff --staged --quiet || git commit -m "sync: $(date -u +%F)"
           git pull --rebase || true
           git push
+
+      - name: Trigger Pages deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 5
+          gh workflow run "Deploy Zensical site to Pages" --ref main
