@@ -206,10 +206,6 @@ def render(grid: list[list[str]]) -> str:
     out.append("")
     out.append(f"共 **{len(entries)}** 条记录。")
     out.append("")
-    out.append(
-        "> 本页面由 GitHub Actions 从腾讯文档表格自动生成，请勿手工编辑——"
-        "下次同步会被覆盖。"
-    )
     out.append("")
 
     if not entries:
