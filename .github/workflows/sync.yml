@@ -2,7 +2,7 @@ name: Sync Tencent Docs
 
 on:
   schedule:
-    - cron: '0 0 * * *'        # 每天 UTC 00:00 = 北京 08:00
+    - cron: '0 0 * * *'
   workflow_dispatch:
 
 permissions:
@@ -25,10 +25,17 @@ jobs:
         env:
           TOKEN: ${{ secrets.TENCENT_DOCS_TOKEN }}
         run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::TENCENT_DOCS_TOKEN 为空，请检查 Secret 配置"
+            exit 1
+          fi
+          echo "Token 长度: ${#TOKEN}"
           mcporter config add tencent-docs "https://docs.qq.com/openapi/mcp" \
             --header "Authorization=$TOKEN" --transport http --scope home
           mcporter config add sheet-mcp "https://docs.qq.com/api/v6/sheet/mcp" \
             --header "Authorization=$TOKEN" --transport http --scope home
+          echo "--- 配置验证 ---"
+          cat ~/.mcporter/mcporter.json
 
       - name: Fetch & build markdown
         env:
