@@ -3,6 +3,7 @@ nav:
   - 首页: index.md
   - 文章: first.md
   - RSA学习笔记: RSA学习笔记.md
+  - 同步知识库: knowledge.md  
 theme:
   name: zensical
   language: zh
