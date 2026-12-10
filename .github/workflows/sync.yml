@@ -1,5 +1,5 @@
 name: Sync Tencent Docs
-
+# 重新注册定时任务 - 2026-12-10      
 on:
   schedule:
     - cron: '0 0 * * *'
