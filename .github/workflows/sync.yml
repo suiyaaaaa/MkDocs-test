@@ -2,7 +2,9 @@ name: Sync Tencent Docs
 # 重新注册定时任务 - 2026-12-10      
 on:
   schedule:
-    - cron: '0 0 * * *'
+    - cron: '0 0 * * *'      # 北京 08:00
+    - cron: '0 2 * * *'      # 北京 10:00
+    - cron: '0 12 * * *'     # 北京 20:00
   workflow_dispatch:
 
 permissions:
